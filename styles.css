@@ -1,0 +1,716 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+}
+
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* ========== PÁGINA 1: PRESENTE MISTERIOSO ========== */
+#page1 {
+    background: radial-gradient(circle at center, #1a0033, #000);
+    position: relative;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(2px 2px at 70% 40%, white, transparent);
+    background-size: 200% 200%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.gift-container {
+    text-align: center;
+    z-index: 10;
+}
+
+.gift-box {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-20px) rotateY(10deg); }
+}
+
+.gift-body {
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(135deg, #ff0080, #ff4da6);
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 20px 60px rgba(255, 0, 128, 0.6);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 20px 60px rgba(255, 0, 128, 0.6); }
+    50% { box-shadow: 0 20px 80px rgba(255, 0, 128, 0.9); }
+}
+
+.gift-lid {
+    width: 210px;
+    height: 50px;
+    background: linear-gradient(135deg, #cc0066, #ff0080);
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: -5px;
+    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+    transition: all 0.8s ease;
+}
+
+.gift-box:hover .gift-lid {
+    transform: translateY(-30px) rotateX(-45deg);
+}
+
+.bow {
+    width: 80px;
+    height: 80px;
+    background: #ffcc00;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+}
+
+.bow::before,
+.bow::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #ffcc00;
+    border-radius: 50%;
+    top: 10px;
+}
+
+.bow::before {
+    left: -50px;
+}
+
+.bow::after {
+    right: -50px;
+}
+
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sparkles::before,
+.sparkles::after {
+    content: '✨';
+    position: absolute;
+    font-size: 30px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkles::before {
+    top: -20px;
+    left: -30px;
+    animation-delay: 0s;
+}
+
+.sparkles::after {
+    top: -20px;
+    right: -30px;
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.gift-message {
+    font-size: 28px;
+    color: #ffcc00;
+    text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ========== PÁGINA 2: LABIRINTO ========== */
+#page2 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    flex-direction: column;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    font-size: 48px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    margin-bottom: 10px;
+}
+
+.game-header p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+#mazeCanvas {
+    border: 5px solid #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+    background: #fff;
+}
+
+.game-instructions {
+    margin-top: 20px;
+    font-size: 24px;
+    text-align: center;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ========== PÁGINA 3: QUIZ ========== */
+#page3 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.quiz-container {
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-title {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.question-box {
+    text-align: center;
+    animation: fadeInScale 0.8s ease;
+}
+
+.question-box.hidden {
+    display: none;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.question-box h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.answers button {
+    padding: 20px 40px;
+    font-size: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Georgia', serif;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.answers button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: #fff;
+}
+
+.answers button.correct {
+    background: #4CAF50;
+    color: white;
+    animation: correctAnswer 0.6s ease;
+}
+
+.answers button.wrong {
+    background: #f44336;
+    color: white;
+    animation: shake 0.5s ease;
+}
+
+@keyframes correctAnswer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* ========== PÁGINAS 4-8: FOTOS ========== */
+.photo-page {
+    background: linear-gradient(135deg, #000000, #434343);
+}
+
+.photo-container {
+    max-width: 1200px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    padding: 40px;
+    animation: slideInFromLeft 1s ease;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.couple-photo {
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
+    animation: photoFloat 4s ease-in-out infinite;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.photo-text {
+    flex: 1;
+    animation: fadeInRight 1.2s ease;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.photo-text h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+    color: #ffcc00;
+    text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+}
+
+.photo-text p {
+    font-size: 24px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* ========== PÁGINA 9: BEBÊ ========== */
+.baby-page {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.baby-container {
+    max-width: 900px;
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: zoomIn 1s ease;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.baby-animation {
+    margin-bottom: 30px;
+}
+
+.heart-beat {
+    font-size: 120px;
+    animation: heartBeatBig 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes heartBeatBig {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+.baby-text h1 {
+    font-size: 64px;
+    color: #4a90e2;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+}
+
+.baby-text p {
+    font-size: 26px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    color: #333;
+    text-align: justify;
+}
+
+/* ========== PÁGINA 10: FINAL ========== */
+.final-page {
+    background: radial-gradient(circle at center, #ff0080, #000);
+    position: relative;
+    overflow: hidden;
+}
+
+.hearts-rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hearts-rain::before,
+.hearts-rain::after {
+    content: '❤️';
+    position: absolute;
+    font-size: 40px;
+    animation: fall 8s linear infinite;
+}
+
+.hearts-rain::before {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.hearts-rain::after {
+    left: 80%;
+    animation-delay: 4s;
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        opacity: 1;
+    }
+    100% {
+        top: 110%;
+        opacity: 0;
+    }
+}
+
+.final-container {
+    max-width: 1000px;
+    padding: 60px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 80px rgba(255, 0, 128, 0.5);
+    animation: finalEntrance 1.5s ease;
+    z-index: 10;
+}
+
+@keyframes finalEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotateX(-30deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0deg);
+    }
+}
+
+.final-title {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ffcc00;
+    text-shadow: 0 0 30px rgba(255, 204, 0, 0.8);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 30px rgba(255, 204, 0, 0.8); }
+    50% { text-shadow: 0 0 50px rgba(255, 204, 0, 1); }
+}
+
+.final-text p {
+    font-size: 26px;
+    line-height: 2;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.signature {
+    font-size: 32px;
+    margin-top: 40px;
+    color: #ffcc00;
+    font-style: italic;
+}
+
+.restart-btn {
+    margin-top: 40px;
+    padding: 20px 50px;
+    font-size: 24px;
+    background: linear-gradient(135deg, #ff0080, #ff4da6);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.5);
+    transition: all 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.restart-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 0, 128, 0.7);
+}
+
+/* ========== EFEITOS DE TRANSIÇÃO ========== */
+.fade-out {
+    animation: fadeOut 1s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+/* ========== CORAÇÕES FLUTUANTES ========== */
+.floating-hearts {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(1.5);
+    }
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 1024px) {
+    .photo-container {
+        flex-direction: column;
+    }
+    
+    .couple-photo {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .photo-text h2 {
+        font-size: 32px;
+    }
+    
+    .photo-text p {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gift-box {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .gift-body {
+        width: 150px;
+        height: 110px;
+    }
+    
+    .gift-lid {
+        width: 160px;
+    }
+    
+    .game-header h1 {
+        font-size: 32px;
+    }
+    
+    .couple-photo {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .final-title {
+        font-size: 42px;
+    }
+    
+    .final-text p {
+        font-size: 20px;
+    }
+}
+
+/* ========== BOTÕES DE NAVEGAÇÃO ========== */
+.nav-btn {
+    position: fixed;
+    bottom: 40px;
+    padding: 18px 40px;
+    font-size: 22px;
+    background: linear-gradient(135deg, #ff0080, #ff4da6);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.5);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 0, 128, 0.7);
+    background: linear-gradient(135deg, #ff4da6, #ff0080);
+}
+
+.nav-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.prev-btn {
+    left: 40px;
+}
+
+.next-btn {
+    right: 40px;
+}
+
+/* Botão único centralizado */
+.photo-page .nav-btn:only-of-type,
+.baby-page .nav-btn {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.photo-page .nav-btn:only-of-type:hover,
+.baby-page .nav-btn:hover {
+    transform: translateX(-50%) translateY(-5px) scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .nav-btn {
+        padding: 15px 30px;
+        font-size: 18px;
+        bottom: 20px;
+    }
+    
+    .prev-btn {
+        left: 20px;
+    }
+    
+    .next-btn {
+        right: 20px;
+    }
+}

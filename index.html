@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você, Meu Amor ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Página 1: Presente Misterioso -->
+    <div id="page1" class="page active">
+        <div class="stars"></div>
+        <div class="gift-container">
+            <div class="gift-box" id="giftBox">
+                <div class="gift-lid">
+                    <div class="bow"></div>
+                </div>
+                <div class="gift-body"></div>
+                <div class="sparkles"></div>
+            </div>
+            <p class="gift-message">Clique no presente para abrir...</p>
+        </div>
+    </div>
+
+    <!-- Página 2: Labirinto -->
+    <div id="page2" class="page">
+        <div class="game-header">
+            <h1>Encontre o Gabriel!</h1>
+            <p>Use as setas do teclado para mover a Natalia pelo labirinto</p>
+        </div>
+        <canvas id="mazeCanvas"></canvas>
+        <div class="game-instructions">
+            <p>❤️ Natalia precisa encontrar Gabriel ❤️</p>
+        </div>
+    </div>
+
+    <!-- Página 3: Quiz -->
+    <div id="page3" class="page">
+        <div class="quiz-container">
+            <h1 class="quiz-title">Perguntas do Nosso Amor</h1>
+            <div id="quizContent">
+                <div class="question-box" id="question1">
+                    <h2>Em que ano nossos caminhos se cruzaram?</h2>
+                    <div class="answers">
+                        <button onclick="checkAnswer(1, false)">2023</button>
+                        <button onclick="checkAnswer(1, true)">2024</button>
+                        <button onclick="checkAnswer(1, false)">2025</button>
+                    </div>
+                </div>
+                <div class="question-box hidden" id="question2">
+                    <h2>Onde o destino nos uniu pela primeira vez?</h2>
+                    <div class="answers">
+                        <button onclick="checkAnswer(2, false)">No shopping</button>
+                        <button onclick="checkAnswer(2, true)">Na pracinha</button>
+                        <button onclick="checkAnswer(2, false)">No parque</button>
+                    </div>
+                </div>
+                <div class="question-box hidden" id="question3">
+                    <h2>Qual dia celebramos nosso amor a cada mês?</h2>
+                    <div class="answers">
+                        <button onclick="checkAnswer(3, false)">Dia 1</button>
+                        <button onclick="checkAnswer(3, true)">Dia 2</button>
+                        <button onclick="checkAnswer(3, false)">Dia 3</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Páginas 4-8: Galeria de Fotos -->
+    <div id="page4" class="page photo-page">
+        <div class="photo-container">
+            <img src="assets/images/foto1_noite.png" alt="Nosso amor" class="couple-photo">
+            <div class="photo-text">
+                <h2>Aquela Noite Mágica</h2>
+                <p>Lembro como se fosse hoje daquela noite, do brilho das estrelas e da certeza que eu tinha encontrado meu lugar no mundo: ao seu lado. Cada momento com você é um presente que guardo no meu coração.</p>
+            </div>
+        </div>
+        <button class="nav-btn next-btn" onclick="changePage(5)">Próxima ❤️</button>
+    </div>
+
+    <div id="page5" class="page photo-page">
+        <div class="photo-container">
+            <img src="assets/images/foto2_selfie.png" alt="Nosso amor" class="couple-photo">
+            <div class="photo-text">
+                <h2>Seu Sorriso, Minha Felicidade</h2>
+                <p>O seu sorriso ilumina meus dias e me dá a certeza de que a felicidade é real e tem o seu nome, Natalia. Você é a razão do meu sorriso, da minha paz, da minha alegria. Com você, descobri o verdadeiro significado do amor.</p>
+            </div>
+        </div>
+        <button class="nav-btn prev-btn" onclick="changePage(4)">❤️ Anterior</button>
+        <button class="nav-btn next-btn" onclick="changePage(6)">Próxima ❤️</button>
+    </div>
+
+    <div id="page6" class="page photo-page">
+        <div class="photo-container">
+            <img src="assets/images/foto3_espelho.png" alt="Nosso amor" class="couple-photo">
+            <div class="photo-text">
+                <h2>Nós Dois, Uma Só Alma</h2>
+                <p>Em cada reflexo, vejo nós dois. Não apenas um casal, mas almas que se encontraram e se completaram. Você me faz querer ser melhor a cada dia. Juntos, somos invencíveis. Juntos, somos um.</p>
+            </div>
+        </div>
+        <button class="nav-btn prev-btn" onclick="changePage(5)">❤️ Anterior</button>
+        <button class="nav-btn next-btn" onclick="changePage(7)">Próxima ❤️</button>
+    </div>
+
+    <div id="page7" class="page photo-page">
+        <div class="photo-container">
+            <img src="assets/images/foto4_cavalo1.png" alt="Nosso amor" class="couple-photo">
+            <div class="photo-text">
+                <h2>Aventuras ao Seu Lado</h2>
+                <p>Cada aventura ao seu lado é especial. Não importa onde estamos, se no campo ou na cidade, o que importa é que estamos juntos, vivendo nosso amor intensamente. Você transforma momentos simples em memórias eternas.</p>
+            </div>
+        </div>
+        <button class="nav-btn prev-btn" onclick="changePage(6)">❤️ Anterior</button>
+        <button class="nav-btn next-btn" onclick="changePage(8)">Próxima ❤️</button>
+    </div>
+
+    <div id="page8" class="page photo-page">
+        <div class="photo-container">
+            <img src="assets/images/foto5_cavalo2.png" alt="Nosso amor" class="couple-photo">
+            <div class="photo-text">
+                <h2>Nosso Amor Verdadeiro</h2>
+                <p>Olhar nos seus olhos e ver o futuro que construiremos juntos é a melhor sensação do mundo. Você é minha companheira, minha melhor amiga, o amor da minha vida. E agora, a mãe do nosso filho.</p>
+            </div>
+        </div>
+        <button class="nav-btn prev-btn" onclick="changePage(7)">❤️ Anterior</button>
+        <button class="nav-btn next-btn" onclick="changePage(9)">Continuar ❤️</button>
+    </div>
+
+    <!-- Página 9: José Miguel -->
+    <div id="page9" class="page baby-page">
+        <div class="baby-container">
+            <div class="baby-animation">
+                <div class="heart-beat">💙</div>
+            </div>
+            <div class="baby-text">
+                <h1>José Miguel</h1>
+                <p>E quando eu achava que meu coração não poderia ser mais feliz, Deus nos abençoou com o maior presente de todos. Nosso amor deu frutos, e agora você carrega em seu ventre a promessa de um futuro ainda mais lindo: nosso pequeno José Miguel.</p>
+                <p>Você está sendo a mãe mais incrível do mundo, mesmo antes dele nascer. Ver você grávida, radiante, carregando nosso filho, é a visão mais linda que meus olhos já contemplaram. Mal posso esperar para segurar ele nos braços e começar essa nova jornada como família.</p>
+                <p>José Miguel, você já é tão amado. Seu papai e sua mamãe te esperam com todo o amor do universo.</p>
+            </div>
+        </div>
+        <button class="nav-btn next-btn" onclick="changePage(10)">Continuar ❤️</button>
+    </div>
+
+    <!-- Página 10: Mensagem Final -->
+    <div id="page10" class="page final-page">
+        <div class="final-container">
+            <div class="hearts-rain"></div>
+            <h1 class="final-title">Para Você, Natalia</h1>
+            <div class="final-text">
+                <p>Natalia, meu amor, minha vida, minha tudo...</p>
+                <p>Cada dia ao seu lado é um presente que agradeço a Deus. Você é a mulher dos meus sonhos, a mãe do nosso filho, a razão do meu sorriso e a dona do meu coração.</p>
+                <p>Desde aquele dia na pracinha, quando nossos olhares se cruzaram, eu soube que minha vida nunca mais seria a mesma. E eu estava certo. Você transformou minha vida em algo mágico, cheio de amor, alegria e propósito.</p>
+                <p>Obrigado por me escolher, por me amar, por construir essa família linda comigo. Obrigado por carregar nosso José Miguel com tanto amor e cuidado. Você é a mulher mais forte, mais linda e mais incrível que eu conheço.</p>
+                <p>Todo dia 2 é especial porque marca mais um mês do nosso amor. E eu prometo estar ao seu lado em todos os dias 2 que virão, em todos os momentos, nas alegrias e nos desafios.</p>
+                <p>Este é apenas o começo da nossa história. O melhor ainda está por vir.</p>
+                <p class="signature">Eu te amo hoje, amanhã e para sempre. ❤️<br><strong>Gabriel</strong></p>
+            </div>
+            <button class="restart-btn" onclick="restartExperience()">Reviver Nossa História ❤️</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
